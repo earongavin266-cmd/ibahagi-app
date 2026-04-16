@@ -1,0 +1,822 @@
+:root {
+  --primary-color: #2563eb;
+  --nav-bg: rgba(255, 255, 255, 0.95); /* Lightened for white mode */
+  --icon-color: #64748b;
+  --active-dot: #14c603;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   LIGHT MODE BODY OVERRIDES
+   ========================================= */
+/* Kept the class name so your HTML doesn't break, but made it light mode! */
+.dark-mode-body {
+  background-color: #ffffff;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #000000;
+  overflow-x: hidden;
+}
+
+.page-section {
+  display: none;
+  min-height: 100vh;
+}
+
+.page-section.active {
+  display: block;
+}
+
+/* =========================================
+   1. UNIVERSAL STYLES
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #ffffff;
+  background-image: 
+    radial-gradient(circle at top left, rgba(245, 230, 211, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at bottom right, rgba(245, 230, 211, 0.3) 0%, transparent 50%);
+  overflow-x: hidden;
+}
+
+/* Shared Form Inputs */
+form { margin-bottom: 20px; }
+
+.input-group {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.input-group input, 
+.input-group select {
+  width: 100%;
+  padding: 12px 0;
+  font-size: 15px;
+  color: #31323b;
+  border: none;
+  border-bottom: 2px solid #cfcfd4;
+  background: transparent;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-group input::placeholder { color: #31323b; opacity: 0.8; }
+.input-group input:focus, .input-group select:focus { border-bottom-color: #31323b; }
+
+.eye-icon {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  cursor: pointer;
+  color: #b0b0b5;
+}
+
+.eye-icon svg { width: 20px; height: 20px; }
+.helper-text { font-size: 11px; color: #4a4a52; margin-top: 6px; }
+
+button.primary-btn, 
+button.login-btn {
+  width: 100%;
+  padding: 16px;
+  background-color: #383742;
+  color: #ffffff;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 10px;
+}
+
+button.primary-btn:hover, button.login-btn:hover { background-color: #2a2932; }
+
+/* Shared Footer Links */
+.footer-link, .signup-link {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 15px;
+  color: #4a4a52;
+}
+
+.footer-link a, .signup-link a {
+  color: #31323b;
+  font-weight: 800;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+/* =========================================
+   2. LOGIN PAGE SPECIFIC (index.php)
+   ========================================= */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.header { margin-bottom: 50px; }
+.header h1 { font-size: 38px; font-weight: 800; color: #31323b; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.5px; }
+.header p { font-size: 14px; color: #4a4a52; line-height: 1.5; }
+.options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+.remember-me { display: flex; align-items: center; color: #4a4a52; cursor: pointer; }
+.remember-me input { margin-right: 8px; width: 16px; height: 16px; border: 2px solid #cfcfd4; border-radius: 2px; accent-color: #31323b; }
+.forgot-password { color: #00c4cc; text-decoration: none; }
+
+/* =========================================
+   3. SIGN-UP PAGE SPECIFIC (signup.php)
+   ========================================= */
+.app-container {
+  width: 100%;
+  max-width: 414px; 
+  padding-top: calc(env(safe-area-inset-top) + 40px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 30px);
+  padding-left: 30px;
+  padding-right: 30px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.brand-header { text-align: center; margin-bottom: 30px; }
+.brand-header h1 { font-size: 46px; font-weight: 800; color: #31323b; letter-spacing: -1px; }
+.page-title { margin-bottom: 20px; }
+.page-title h2 { font-size: 28px; font-weight: 800; color: #31323b; letter-spacing: -0.5px; }
+
+/* =========================================
+   4. FLOATING BOTTOM NAVIGATION
+   ========================================= */
+.floating-nav {
+  position: fixed;
+  bottom: calc(30px + env(safe-area-inset-bottom)); 
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 15px 30px;
+  border-radius: 50px;
+  /* STRENGTHENED SHADOW */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  width: 55%; 
+  max-width: 400px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-icon {
+  text-decoration: none;
+  color: var(--icon-color);
+  padding: 2px;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-icon svg { width: 24px; height: 24px; }
+.nav-icon.active { color: var(--primary-color); transform: scale(1.2); }
+.nav-icon.active::after {
+  content: '';
+  position: absolute;
+  bottom: -10px; 
+  width: 6px;
+  height: 6px;
+  background-color: var(--active-dot);
+  border-radius: 50%;
+}
+
+@media (max-width: 414px) {
+  .floating-nav { width: 85%; padding: 12px 20px; }
+}
+
+/* =========================================
+   5. VIDEO FEED SPECIFIC (feed.php)
+   ========================================= */
+.video-feed {
+  height: 100dvh; 
+  width: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory; 
+  background-color: #f3f4f6; /* Light gray background */
+}
+
+.video-feed::-webkit-scrollbar {
+  display: none;
+}
+
+.post-container {
+  height: 100dvh; 
+  width: 100%;
+  scroll-snap-align: start; 
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff; /* White background */
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+/* White shadow so black text is readable over videos */
+.post-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to top, rgba(255,255,255,0.9) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.video-info {
+  position: absolute;
+  bottom: 120px; 
+  left: 16px;
+  color: #000000; /* Black text */
+  z-index: 10;
+  width: 75%;
+}
+
+.video-info h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 3px rgba(255,255,255,0.8); /* White shadow for contrast */
+}
+
+.video-info p {
+  font-size: 14px;
+  line-height: 1.4;
+  text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+}
+
+.action-sidebar {
+  position: absolute;
+  bottom: 120px; 
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px; 
+  z-index: 10;
+}
+
+.action-icon {
+  color: #000000; /* Black icons */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.action-icon:active { transform: scale(0.9); }
+.action-icon svg {
+  width: 28px; 
+  height: 28px;
+  margin-bottom: 6px;
+  filter: drop-shadow(1px 1px 2px rgba(255,255,255,0.5));
+}
+
+/* =========================================
+   6. PROFILE PAGE SPECIFIC
+   ========================================= */
+
+.profile-page.app-container {
+    padding: 0;
+    max-width: 414px;
+    margin: 0 auto;
+    position: relative;
+    background-color: #ffffff; /* FORCED WHITE */
+    min-height: 100vh;
+    display: block; /* Stops the "center" flexbox from index.php */
+}
+
+.settings-icon-link {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    color: #ffffff; /* Black icon */
+    z-index: 10;
+}
+
+.profile-header-top {
+    display: flex;
+    align-items: center;
+    padding: 60px 20px 30px 20px;
+    background-color: #000000; /* If you want the header black like the screenshot */
+    color: #ffffff; /* Makes username white against the black header */
+}
+
+.profile-pic {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb; /* Light border */
+    margin-right: 20px;
+}
+
+.profile-info-right { display: flex; flex-direction: column; }
+
+.profile-username {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff; /* Black text */
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.profile-actions { display: flex; gap: 10px; }
+
+.action-btn {
+    border: none;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    display: inline-block;
+}
+
+.btn-grey {
+    background-color: #f3f4f6; /* Light grey */
+    color: #000000; /* Black text */
+    border: 1px solid #e5e7eb;
+}
+
+.btn-blue {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.personal-details-section {
+    background-color: #f8fafc; /* Very light slate */
+    padding: 25px 20px;
+    color: #000000; /* Black text */
+    border-top: 1px solid #e5e7eb;
+}
+
+.contact-section {
+    background-color: #f1f5f9; /* Light slate */
+    padding: 25px 20px;
+    color: #000000; /* Black text */
+    border-top: 1px solid #e5e7eb;
+}
+
+.contact-section .info-row svg { color: #000000; }
+
+.section-heading {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #4a4a52;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.info-row:last-child { margin-bottom: 0; }
+.info-row svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.info-uppercase { text-transform: uppercase; }
+.info-capitalize { text-transform: capitalize; }
+.not-provided { opacity: 0.5; }
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background-color: #ffffff; 
+    padding: 2px;
+}
+
+.grid-item {
+    aspect-ratio: 1; 
+    background-color: #f3f4f6; /* Light placeholder */
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-item img, 
+.grid-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.grid-video-icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: #ffffff;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.grid-video-icon svg { width: 18px; height: 18px; }
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #4a4a52; /* Dark grey text */
+    grid-column: 1 / -1; 
+}
+
+/* =========================================
+   7. EDIT PROFILE SPECIFIC (edit_profile.php)
+   ========================================= */
+.edit-container {
+  padding: 20px;
+  padding-top: calc(env(safe-area-inset-top) + 20px);
+}
+
+.edit-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  color: #000000; /* Black text */
+}
+
+.back-btn {
+  color: #000000; /* Black text */
+  margin-right: 20px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.back-btn svg { width: 28px; height: 28px; }
+
+.dark-input-group { margin-bottom: 24px; }
+.dark-input-group label {
+  display: block;
+  color: #4a4a52; /* Dark grey */
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* Renamed logic to match light mode while keeping class names intact */
+.dark-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #cfcfd4;
+  color: #000000;
+  padding: 10px 0;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.dark-input:focus { border-bottom-color: var(--primary-color); }
+
+textarea.dark-input {
+  resize: vertical;
+  min-height: 80px;
+  font-family: 'Inter', sans-serif;
+}
+
+input[type="file"].dark-input {
+  font-size: 14px;
+  color: #4a4a52;
+  border: none;
+}
+
+.delete-post-form {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 10;
+}
+
+.delete-btn {
+    background-color: rgba(255, 255, 255, 0.8); /* Light mode delete button */
+    color: #ef4444; 
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.delete-btn:hover {
+    background-color: #ffffff;
+    transform: scale(1.1);
+}
+
+.delete-btn svg { width: 16px; height: 16px; }
+
+/* =========================================
+   8. SETTINGS PAGE SPECIFIC (settings.php)
+   ========================================= */
+.settings-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    background-color: #f8fafc; /* Light grey background */
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    color: #000000; /* Black text */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background-color 0.2s;
+}
+
+.settings-item:active, .settings-item:hover {
+    background-color: #f1f5f9;
+}
+
+.settings-item svg {
+    color: #64748b;
+    width: 20px;
+    height: 20px;
+}
+
+.settings-item.danger {
+    color: #ef4444;
+    justify-content: center;
+    background-color: rgba(239, 68, 68, 0.05);
+    border-color: rgba(239, 68, 68, 0.1);
+}
+
+.settings-item.danger:active, .settings-item.danger:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* =========================================
+   9. SEARCH PAGE SPECIFIC (search.php)
+   ========================================= */
+.search-container {
+    justify-content: flex-start;
+    padding-top: 60px;
+}
+
+.search-header-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.search-title {
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-align: center;
+    color: #000000; /* Black text */
+}
+
+.search-form {
+    width: 100%;
+    max-width: 350px;
+    margin: 0;
+}
+
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-input-field {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border: 1px solid #cfcfd4; /* Light mode border */
+    border-radius: 25px;
+    background-color: #f8fafc; /* Light background */
+    color: #000000; /* Black text */
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input-field:focus { border-color: #2563eb; }
+
+.search-input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    color: #64748b;
+}
+
+.results-container {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.no-results-text {
+    text-align: center;
+    color: #4a4a52; /* Dark grey text */
+}
+
+.user-result-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8fafc; /* Light background */
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: #000000; /* Black text */
+    transition: background-color 0.2s;
+}
+
+.user-result-card:active, .user-result-card:hover { background-color: #f1f5f9; }
+
+.user-result-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 1px solid #e5e7eb;
+}
+
+.user-result-username {
+    font-size: 16px;
+    margin: 0 0 4px 0;
+    color: #000000; /* Black text */
+}
+
+.user-result-fullname {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Profile Role Badge */
+.profile-role {
+    font-size: 11px;
+    background-color: rgba(37, 99, 235, 0.1); 
+    color: #2563eb; /* Blue text */
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+/* Follower & Following Stats */
+.profile-stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff; 
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #64748b;
+}
+/* =========================================
+   10. UNIQUE CUSTOM PROMPTS (Modals)
+   ========================================= */
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.custom-modal {
+    background: #ffffff;
+    width: 85%;
+    max-width: 320px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.custom-modal.show { transform: scale(1); }
+
+.modal-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+.modal-text {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.modal-btn {
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    flex: 1;
+}
+
+.btn-confirm { background: #000000; color: #ffffff; }
+.btn-cancel { background: #f1f5f9; color: #64748b; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
